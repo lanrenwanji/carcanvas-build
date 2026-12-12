@@ -1,6 +1,6 @@
 CarCanvas unsigned IPA build report
-commit:      fca82fc9de17c8678d893fecd5c22a43f64ff482
-built (UTC): 2026-12-12T19:03:08Z
+commit:      5d33bfd6b52d35caee7b1c9994755d3a6f75b0a9
+built (UTC): 2026-12-12T19:06:21Z
 Xcode:       Xcode 26.6 Build version 17F113 
 SDK:         26.5
 
@@ -52,4 +52,4 @@ CFBundleLocalizations = Array {
 MinimumOSVersion = 26.0
 
 -- SHA-256 --
-2876d2d5d9ff35dfc213feb7d035e216b0dfe8460a3e7aa265ef50f6625c84b4  /Users/runner/work/carcanvas-build/carcanvas-build/src/artifacts/CarCanvas-v3.0.0-unsigned.ipa
+4c9b0588e5929b50830d0e701a092ac91dd314af34207d2bd47f96bf128f2861  /Users/runner/work/carcanvas-build/carcanvas-build/src/artifacts/CarCanvas-v3.0.0-unsigned.ipa
