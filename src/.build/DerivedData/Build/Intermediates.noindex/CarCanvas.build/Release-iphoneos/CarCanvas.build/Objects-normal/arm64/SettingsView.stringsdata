@@ -1,0 +1,48 @@
+{
+  "source": "/Users/runner/work/carcanvas-build/carcanvas-build/src/CarCanvas/Features/Settings/SettingsView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Bundle",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 53
+        }
+      },
+      {
+        "comment": "",
+        "key": "App Group",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 55
+        }
+      },
+      {
+        "comment": "",
+        "key": "Version",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 51
+        }
+      },
+      {
+        "comment": "",
+        "key": "lostfnm / hotd0g",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 78
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dcsyhi / CarCanvas",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 81
+        }
+      }
+    ]
+  },
+  "version": 1
+}

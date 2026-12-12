@@ -1,0 +1,16 @@
+{
+  "source": "/Users/runner/work/carcanvas-build/carcanvas-build/src/CarCanvas/Features/Wallpaper/PhotoCropView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "×",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 101
+        }
+      }
+    ]
+  },
+  "version": 1
+}

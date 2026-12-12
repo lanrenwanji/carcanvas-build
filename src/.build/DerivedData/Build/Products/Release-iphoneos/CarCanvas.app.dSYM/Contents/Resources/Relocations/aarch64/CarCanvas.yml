@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/runner/work/carcanvas-build/carcanvas-build/src/.build/DerivedData/Build/Products/Release-iphoneos/CarCanvas.app/CarCanvas'
+relocations:     []
+...

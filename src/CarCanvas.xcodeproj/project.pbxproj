@@ -1,0 +1,608 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0569E06175370F65A01DDEB5 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19265A1F9B3ACFCE86A162D2 /* SettingsStore.swift */; };
+		06B6D2E85B4F1CF3BAE1F5F1 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AC04536099EC9CC09F5AF72 /* SettingsView.swift */; };
+		0C11D5FC801E65E98E992559 /* FileProvider.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 79B1DCF80177D514C2998642 /* FileProvider.framework */; };
+		0CE3F14CCCE86279D33EEBE5 /* pathleak.m in Sources */ = {isa = PBXBuildFile; fileRef = C067A69051F4BB8C8ABF5EAE /* pathleak.m */; };
+		1B0118BCD03BA018F78F7B4B /* CCLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A85C95B1DB5FA663F9E47C8 /* CCLog.swift */; };
+		26316C54017BB4B20F5F974B /* CCContainerQuery.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A962F8FF5210983DE38D8A1 /* CCContainerQuery.m */; };
+		29F9A3F3750D9AAB20D8920B /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 23159AB292BB33F18DCCFDA3 /* Security.framework */; };
+		391C75F08E719CDB8D8E7741 /* CacheWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65811C79F0E85546512057C5 /* CacheWriter.swift */; };
+		4663126F0FF1289F211F95B1 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D22222E9FB4447FE71421F43 /* RootView.swift */; };
+		46D434096220D008E2CEB147 /* Hotd0gShim.m in Sources */ = {isa = PBXBuildFile; fileRef = C62EDCAB5979280AF80F77A3 /* Hotd0gShim.m */; };
+		48CB0801B31B39D09E0D332C /* LogViewerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEE5C2612D68D7DC2E3526CB /* LogViewerView.swift */; };
+		58345C9B1B29F0A30FC54409 /* NeoSpringView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DBF98414F72FAE421526D17 /* NeoSpringView.swift */; };
+		5A88C6B582FBC66F62459B31 /* CacheEditStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54EBBEF8E33437DD202513BC /* CacheEditStore.swift */; };
+		62128F6AB9E9442E798A75CF /* ContainerResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE2AAD848F9CF6D40D6AEE76 /* ContainerResolver.swift */; };
+		6E3E9507351F5131CA690847 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 95E59DFE8B023C7B2A4B33AD /* Assets.xcassets */; };
+		761864A73F6A848D62716B60 /* CPBitmapTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B3CF1513355C4C6502CBBC4 /* CPBitmapTemplate.swift */; };
+		7856CEE43C06AF193F822EC6 /* CarPlayBrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F141A365C463FEB57D304049 /* CarPlayBrowserView.swift */; };
+		793C30B36B1E9F2EC5DD8A6E /* GuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C215AAFD501E595BC7F7822D /* GuideView.swift */; };
+		88EF86C07D4EFFDFE44F897A /* CCContainerScanner.m in Sources */ = {isa = PBXBuildFile; fileRef = DA88EE83B61AA6C418CCEDAD /* CCContainerScanner.m */; };
+		89D7D62D7C113E47FFBACB34 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CD744856CDD1939092EECD1 /* Localization.swift */; };
+		8FB18F0DEA58A38121CB7F8E /* CCLaunchServices.m in Sources */ = {isa = PBXBuildFile; fileRef = BA87D8CD2B257894AF3AD2D8 /* CCLaunchServices.m */; };
+		91250C0C8BC1402A548583CA /* WallpaperTarget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A12871014B8D2E556FBFDF4 /* WallpaperTarget.swift */; };
+		A8D84DB9ED736A15A1AEB87F /* CCBitmapWriter.m in Sources */ = {isa = PBXBuildFile; fileRef = 838E7993CA59ADE5BAADDE16 /* CCBitmapWriter.m */; };
+		AF7613D7B2019DCDD9C61B24 /* Hotd0gAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = C84FF2C4A7A50ECFB65FCD5D /* Hotd0gAccess.swift */; };
+		BDA0E064043A486C0EEE36B6 /* CarPlayDeviceProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B32524335ABC635F48ABBFB /* CarPlayDeviceProbe.swift */; };
+		C90C7E5745A3F2E6E340DB1D /* PhotoCropView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0A47662AF1C467F955D8C2 /* PhotoCropView.swift */; };
+		D1B3F12B681F209457C5D475 /* WQAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5D689F09349AF988762255A /* WQAccess.swift */; };
+		D1C0B5CC800C9D47326F6DDF /* HistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAEB9C1EF2F246828C74E5BD /* HistoryStore.swift */; };
+		DC6582C7A30296AF51CBC9E4 /* WQWhitelist.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE433E4AAD86DFE687979AA7 /* WQWhitelist.swift */; };
+		E3327068E48A015D704980D0 /* WallpaperService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBB82B73F208A8FFA8F178D1 /* WallpaperService.swift */; };
+		ED617465123E772753BC94E1 /* CCAppGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 7ABCF26A67C49DB45DC0E116 /* CCAppGroup.m */; };
+		F29DF340941D74F5C563FF4A /* WQCompatibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DCE6AB8E0FE9952FF203AF1 /* WQCompatibility.swift */; };
+		FA04E104F19EE0611403A030 /* CarCanvasApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E28ABBAF2AAAD8CD5E29F6AC /* CarCanvasApp.swift */; };
+		FD54FF9638D779978378745C /* worse_query.m in Sources */ = {isa = PBXBuildFile; fileRef = B9C2D1CB0502DC463D32C5EC /* worse_query.m */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0B32524335ABC635F48ABBFB /* CarPlayDeviceProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarPlayDeviceProbe.swift; sourceTree = "<group>"; };
+		18D0E3AC818F636E8F51C204 /* CCBitmapWriter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CCBitmapWriter.h; sourceTree = "<group>"; };
+		19265A1F9B3ACFCE86A162D2 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		1A962F8FF5210983DE38D8A1 /* CCContainerQuery.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CCContainerQuery.m; sourceTree = "<group>"; };
+		23159AB292BB33F18DCCFDA3 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		2B3CF1513355C4C6502CBBC4 /* CPBitmapTemplate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CPBitmapTemplate.swift; sourceTree = "<group>"; };
+		2CD744856CDD1939092EECD1 /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
+		43F640180552EE26CE94E78B /* CarCanvas.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CarCanvas.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4A3935C222B4DB2D568DD820 /* worse_query.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = worse_query.h; sourceTree = "<group>"; };
+		4AC04536099EC9CC09F5AF72 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		54EBBEF8E33437DD202513BC /* CacheEditStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CacheEditStore.swift; sourceTree = "<group>"; };
+		5DBF98414F72FAE421526D17 /* NeoSpringView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NeoSpringView.swift; sourceTree = "<group>"; };
+		65811C79F0E85546512057C5 /* CacheWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CacheWriter.swift; sourceTree = "<group>"; };
+		6DCE6AB8E0FE9952FF203AF1 /* WQCompatibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WQCompatibility.swift; sourceTree = "<group>"; };
+		74D9FD9CCF6B95BE1296B1F9 /* CCContainerQuery.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CCContainerQuery.h; sourceTree = "<group>"; };
+		79B1DCF80177D514C2998642 /* FileProvider.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = FileProvider.framework; path = System/Library/Frameworks/FileProvider.framework; sourceTree = SDKROOT; };
+		7A85C95B1DB5FA663F9E47C8 /* CCLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CCLog.swift; sourceTree = "<group>"; };
+		7ABCF26A67C49DB45DC0E116 /* CCAppGroup.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CCAppGroup.m; sourceTree = "<group>"; };
+		838E7993CA59ADE5BAADDE16 /* CCBitmapWriter.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CCBitmapWriter.m; sourceTree = "<group>"; };
+		8A12871014B8D2E556FBFDF4 /* WallpaperTarget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperTarget.swift; sourceTree = "<group>"; };
+		95E59DFE8B023C7B2A4B33AD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		975E2D573F2607377203DB02 /* CCLaunchServices.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CCLaunchServices.h; sourceTree = "<group>"; };
+		997681F2C8A2BF916323E068 /* pathleak.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = pathleak.h; sourceTree = "<group>"; };
+		A4965BCFEBF09F77E380D067 /* CCAppGroup.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CCAppGroup.h; sourceTree = "<group>"; };
+		B9C2D1CB0502DC463D32C5EC /* worse_query.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = worse_query.m; sourceTree = "<group>"; };
+		BA87D8CD2B257894AF3AD2D8 /* CCLaunchServices.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CCLaunchServices.m; sourceTree = "<group>"; };
+		BAEB9C1EF2F246828C74E5BD /* HistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryStore.swift; sourceTree = "<group>"; };
+		BEE5C2612D68D7DC2E3526CB /* LogViewerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogViewerView.swift; sourceTree = "<group>"; };
+		C067A69051F4BB8C8ABF5EAE /* pathleak.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = pathleak.m; sourceTree = "<group>"; };
+		C215AAFD501E595BC7F7822D /* GuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideView.swift; sourceTree = "<group>"; };
+		C5D689F09349AF988762255A /* WQAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WQAccess.swift; sourceTree = "<group>"; };
+		C62EDCAB5979280AF80F77A3 /* Hotd0gShim.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Hotd0gShim.m; sourceTree = "<group>"; };
+		C84FF2C4A7A50ECFB65FCD5D /* Hotd0gAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hotd0gAccess.swift; sourceTree = "<group>"; };
+		CBB82B73F208A8FFA8F178D1 /* WallpaperService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperService.swift; sourceTree = "<group>"; };
+		D044097F1AB5E6DB06AAB797 /* Hotd0gShim.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Hotd0gShim.h; sourceTree = "<group>"; };
+		D22222E9FB4447FE71421F43 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		D6D890A5D44B99E0A18C0524 /* CCContainerScanner.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CCContainerScanner.h; sourceTree = "<group>"; };
+		DA88EE83B61AA6C418CCEDAD /* CCContainerScanner.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CCContainerScanner.m; sourceTree = "<group>"; };
+		DE433E4AAD86DFE687979AA7 /* WQWhitelist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WQWhitelist.swift; sourceTree = "<group>"; };
+		E28ABBAF2AAAD8CD5E29F6AC /* CarCanvasApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarCanvasApp.swift; sourceTree = "<group>"; };
+		F141A365C463FEB57D304049 /* CarPlayBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarPlayBrowserView.swift; sourceTree = "<group>"; };
+		FC0A47662AF1C467F955D8C2 /* PhotoCropView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoCropView.swift; sourceTree = "<group>"; };
+		FE2AAD848F9CF6D40D6AEE76 /* ContainerResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContainerResolver.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7C90AEFA6E432FCCA6D443CE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				29F9A3F3750D9AAB20D8920B /* Security.framework in Frameworks */,
+				0C11D5FC801E65E98E992559 /* FileProvider.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		00A13B5455A9E0E64DD17C30 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				59A3C49D8CDC16A9FC93A38D /* Backend */,
+				99C056A53A81710E972C7C84 /* Browser */,
+				F73A6D3DD5BFE88DC9DF96C3 /* Compatibility */,
+				4F5760C36FAE79970B6CF7D8 /* Guide */,
+				D6E9610E6070B416C495129E /* Settings */,
+				CBFDE259BB49D346A8BCA789 /* Wallpaper */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		0B56530691B2CDC9D9B18E63 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				43F640180552EE26CE94E78B /* CarCanvas.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		0F1C3FE0717C3E3A1620D8B8 /* worse_query */ = {
+			isa = PBXGroup;
+			children = (
+				997681F2C8A2BF916323E068 /* pathleak.h */,
+				C067A69051F4BB8C8ABF5EAE /* pathleak.m */,
+				4A3935C222B4DB2D568DD820 /* worse_query.h */,
+				B9C2D1CB0502DC463D32C5EC /* worse_query.m */,
+			);
+			path = worse_query;
+			sourceTree = "<group>";
+		};
+		16AF368D67DB7FF457FC5C84 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				3931FC67276961A08992A1CE /* Logging */,
+				C964D22C9FF452361D1CAE71 /* Models */,
+				50C79CD7BD7BAC2E7A678CAF /* Storage */,
+				F69F10FCDAA2886E2FA23A09 /* UI */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		3931FC67276961A08992A1CE /* Logging */ = {
+			isa = PBXGroup;
+			children = (
+				7A85C95B1DB5FA663F9E47C8 /* CCLog.swift */,
+			);
+			path = Logging;
+			sourceTree = "<group>";
+		};
+		4F5760C36FAE79970B6CF7D8 /* Guide */ = {
+			isa = PBXGroup;
+			children = (
+				C215AAFD501E595BC7F7822D /* GuideView.swift */,
+			);
+			path = Guide;
+			sourceTree = "<group>";
+		};
+		50C79CD7BD7BAC2E7A678CAF /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				54EBBEF8E33437DD202513BC /* CacheEditStore.swift */,
+				BAEB9C1EF2F246828C74E5BD /* HistoryStore.swift */,
+				19265A1F9B3ACFCE86A162D2 /* SettingsStore.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		59A3C49D8CDC16A9FC93A38D /* Backend */ = {
+			isa = PBXGroup;
+			children = (
+				0B32524335ABC635F48ABBFB /* CarPlayDeviceProbe.swift */,
+				A4965BCFEBF09F77E380D067 /* CCAppGroup.h */,
+				7ABCF26A67C49DB45DC0E116 /* CCAppGroup.m */,
+				74D9FD9CCF6B95BE1296B1F9 /* CCContainerQuery.h */,
+				1A962F8FF5210983DE38D8A1 /* CCContainerQuery.m */,
+				D6D890A5D44B99E0A18C0524 /* CCContainerScanner.h */,
+				DA88EE83B61AA6C418CCEDAD /* CCContainerScanner.m */,
+				975E2D573F2607377203DB02 /* CCLaunchServices.h */,
+				BA87D8CD2B257894AF3AD2D8 /* CCLaunchServices.m */,
+				FE2AAD848F9CF6D40D6AEE76 /* ContainerResolver.swift */,
+				C84FF2C4A7A50ECFB65FCD5D /* Hotd0gAccess.swift */,
+				5DBF98414F72FAE421526D17 /* NeoSpringView.swift */,
+				C5D689F09349AF988762255A /* WQAccess.swift */,
+				DE433E4AAD86DFE687979AA7 /* WQWhitelist.swift */,
+			);
+			path = Backend;
+			sourceTree = "<group>";
+		};
+		5C0F2C239DBCA40C788F9172 /* CarCanvas */ = {
+			isa = PBXGroup;
+			children = (
+				EEBADED3A92348DFCB502BBE /* App */,
+				00A13B5455A9E0E64DD17C30 /* Features */,
+				16AF368D67DB7FF457FC5C84 /* Shared */,
+				95E59DFE8B023C7B2A4B33AD /* Assets.xcassets */,
+			);
+			path = CarCanvas;
+			sourceTree = "<group>";
+		};
+		72C891720172AFB474DEA4BC /* hotd0g */ = {
+			isa = PBXGroup;
+			children = (
+				D044097F1AB5E6DB06AAB797 /* Hotd0gShim.h */,
+				C62EDCAB5979280AF80F77A3 /* Hotd0gShim.m */,
+			);
+			path = hotd0g;
+			sourceTree = "<group>";
+		};
+		921538C8BFC16BCBCDD2F3F4 = {
+			isa = PBXGroup;
+			children = (
+				5C0F2C239DBCA40C788F9172 /* CarCanvas */,
+				D702FA0F31D803FEE2FA3870 /* vendor */,
+				D30D943E5C49C78C4318B02D /* Frameworks */,
+				0B56530691B2CDC9D9B18E63 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		99C056A53A81710E972C7C84 /* Browser */ = {
+			isa = PBXGroup;
+			children = (
+				F141A365C463FEB57D304049 /* CarPlayBrowserView.swift */,
+			);
+			path = Browser;
+			sourceTree = "<group>";
+		};
+		C964D22C9FF452361D1CAE71 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				8A12871014B8D2E556FBFDF4 /* WallpaperTarget.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		CBFDE259BB49D346A8BCA789 /* Wallpaper */ = {
+			isa = PBXGroup;
+			children = (
+				65811C79F0E85546512057C5 /* CacheWriter.swift */,
+				18D0E3AC818F636E8F51C204 /* CCBitmapWriter.h */,
+				838E7993CA59ADE5BAADDE16 /* CCBitmapWriter.m */,
+				2B3CF1513355C4C6502CBBC4 /* CPBitmapTemplate.swift */,
+				FC0A47662AF1C467F955D8C2 /* PhotoCropView.swift */,
+				CBB82B73F208A8FFA8F178D1 /* WallpaperService.swift */,
+			);
+			path = Wallpaper;
+			sourceTree = "<group>";
+		};
+		D30D943E5C49C78C4318B02D /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				79B1DCF80177D514C2998642 /* FileProvider.framework */,
+				23159AB292BB33F18DCCFDA3 /* Security.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		D6E9610E6070B416C495129E /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				BEE5C2612D68D7DC2E3526CB /* LogViewerView.swift */,
+				4AC04536099EC9CC09F5AF72 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		D702FA0F31D803FEE2FA3870 /* vendor */ = {
+			isa = PBXGroup;
+			children = (
+				72C891720172AFB474DEA4BC /* hotd0g */,
+				0F1C3FE0717C3E3A1620D8B8 /* worse_query */,
+			);
+			path = vendor;
+			sourceTree = "<group>";
+		};
+		EEBADED3A92348DFCB502BBE /* App */ = {
+			isa = PBXGroup;
+			children = (
+				E28ABBAF2AAAD8CD5E29F6AC /* CarCanvasApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		F69F10FCDAA2886E2FA23A09 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				2CD744856CDD1939092EECD1 /* Localization.swift */,
+				D22222E9FB4447FE71421F43 /* RootView.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		F73A6D3DD5BFE88DC9DF96C3 /* Compatibility */ = {
+			isa = PBXGroup;
+			children = (
+				6DCE6AB8E0FE9952FF203AF1 /* WQCompatibility.swift */,
+			);
+			path = Compatibility;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		46A99EC2E4054260D9965167 /* CarCanvas */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2400C5FF6E00DB4C98DCE88D /* Build configuration list for PBXNativeTarget "CarCanvas" */;
+			buildPhases = (
+				4F207C248C4937B3293D0325 /* Sources */,
+				8F6282DD661278823DD75B4D /* Resources */,
+				7C90AEFA6E432FCCA6D443CE /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CarCanvas;
+			packageProductDependencies = (
+			);
+			productName = CarCanvas;
+			productReference = 43F640180552EE26CE94E78B /* CarCanvas.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8F92901CE325ECD1617B6928 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = FE2D1E516EB2426BB1F070DE /* Build configuration list for PBXProject "CarCanvas" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 921538C8BFC16BCBCDD2F3F4;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 0B56530691B2CDC9D9B18E63 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				46A99EC2E4054260D9965167 /* CarCanvas */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8F6282DD661278823DD75B4D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6E3E9507351F5131CA690847 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4F207C248C4937B3293D0325 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ED617465123E772753BC94E1 /* CCAppGroup.m in Sources */,
+				A8D84DB9ED736A15A1AEB87F /* CCBitmapWriter.m in Sources */,
+				26316C54017BB4B20F5F974B /* CCContainerQuery.m in Sources */,
+				88EF86C07D4EFFDFE44F897A /* CCContainerScanner.m in Sources */,
+				8FB18F0DEA58A38121CB7F8E /* CCLaunchServices.m in Sources */,
+				1B0118BCD03BA018F78F7B4B /* CCLog.swift in Sources */,
+				761864A73F6A848D62716B60 /* CPBitmapTemplate.swift in Sources */,
+				5A88C6B582FBC66F62459B31 /* CacheEditStore.swift in Sources */,
+				391C75F08E719CDB8D8E7741 /* CacheWriter.swift in Sources */,
+				FA04E104F19EE0611403A030 /* CarCanvasApp.swift in Sources */,
+				7856CEE43C06AF193F822EC6 /* CarPlayBrowserView.swift in Sources */,
+				BDA0E064043A486C0EEE36B6 /* CarPlayDeviceProbe.swift in Sources */,
+				62128F6AB9E9442E798A75CF /* ContainerResolver.swift in Sources */,
+				793C30B36B1E9F2EC5DD8A6E /* GuideView.swift in Sources */,
+				D1C0B5CC800C9D47326F6DDF /* HistoryStore.swift in Sources */,
+				AF7613D7B2019DCDD9C61B24 /* Hotd0gAccess.swift in Sources */,
+				46D434096220D008E2CEB147 /* Hotd0gShim.m in Sources */,
+				89D7D62D7C113E47FFBACB34 /* Localization.swift in Sources */,
+				48CB0801B31B39D09E0D332C /* LogViewerView.swift in Sources */,
+				58345C9B1B29F0A30FC54409 /* NeoSpringView.swift in Sources */,
+				C90C7E5745A3F2E6E340DB1D /* PhotoCropView.swift in Sources */,
+				4663126F0FF1289F211F95B1 /* RootView.swift in Sources */,
+				0569E06175370F65A01DDEB5 /* SettingsStore.swift in Sources */,
+				06B6D2E85B4F1CF3BAE1F5F1 /* SettingsView.swift in Sources */,
+				D1B3F12B681F209457C5D475 /* WQAccess.swift in Sources */,
+				F29DF340941D74F5C563FF4A /* WQCompatibility.swift in Sources */,
+				DC6582C7A30296AF51CBC9E4 /* WQWhitelist.swift in Sources */,
+				E3327068E48A015D704980D0 /* WallpaperService.swift in Sources */,
+				91250C0C8BC1402A548583CA /* WallpaperTarget.swift in Sources */,
+				0CE3F14CCCE86279D33EEBE5 /* pathleak.m in Sources */,
+				FD54FF9638D779978378745C /* worse_query.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0FF02138A08806727922B5D7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		3416D03AB384E513939839BB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = CarCanvas/CarCanvas.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 8;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/vendor/worse_query $(SRCROOT)/vendor/hotd0g $(SRCROOT)/CarCanvas/Features/Backend";
+				INFOPLIST_FILE = CarCanvas/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.carcanvas.wq;
+				PRODUCT_NAME = CarCanvas;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "CarCanvas/CarCanvas-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		4194B8BC16B8FECA27062771 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = CarCanvas/CarCanvas.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 8;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/vendor/worse_query $(SRCROOT)/vendor/hotd0g $(SRCROOT)/CarCanvas/Features/Backend";
+				INFOPLIST_FILE = CarCanvas/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.carcanvas.wq;
+				PRODUCT_NAME = CarCanvas;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "CarCanvas/CarCanvas-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F5CB42B8A646E7DDF945526A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2400C5FF6E00DB4C98DCE88D /* Build configuration list for PBXNativeTarget "CarCanvas" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4194B8BC16B8FECA27062771 /* Debug */,
+				3416D03AB384E513939839BB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FE2D1E516EB2426BB1F070DE /* Build configuration list for PBXProject "CarCanvas" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F5CB42B8A646E7DDF945526A /* Debug */,
+				0FF02138A08806727922B5D7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8F92901CE325ECD1617B6928 /* Project object */;
+}

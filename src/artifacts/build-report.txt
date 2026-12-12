@@ -1,0 +1,55 @@
+CarCanvas unsigned IPA build report
+commit:      fca82fc9de17c8678d893fecd5c22a43f64ff482
+built (UTC): 2026-12-12T19:03:08Z
+Xcode:       Xcode 26.6 Build version 17F113 
+SDK:         26.5
+
+-- archive integrity --
+Archive:  /Users/runner/work/carcanvas-build/carcanvas-build/src/artifacts/CarCanvas-v3.0.0-unsigned.ipa
+    testing: Payload/                 OK
+    testing: Payload/CarCanvas.app/   OK
+    testing: Payload/CarCanvas.app/zh-Hans.lproj/   OK
+    testing: Payload/CarCanvas.app/zh-Hans.lproj/Localizable.strings   OK
+    testing: Payload/CarCanvas.app/zh-Hans.lproj/InfoPlist.strings   OK
+    testing: Payload/CarCanvas.app/ja.lproj/   OK
+    testing: Payload/CarCanvas.app/ja.lproj/Localizable.strings   OK
+    testing: Payload/CarCanvas.app/ja.lproj/InfoPlist.strings   OK
+    testing: Payload/CarCanvas.app/en.lproj/   OK
+    testing: Payload/CarCanvas.app/en.lproj/Localizable.strings   OK
+    testing: Payload/CarCanvas.app/en.lproj/InfoPlist.strings   OK
+    testing: Payload/CarCanvas.app/AppIcon60x60@2x.png   OK
+    testing: Payload/CarCanvas.app/Assets.car   OK
+    testing: Payload/CarCanvas.app/AppIcon76x76@2x~ipad.png   OK
+    testing: Payload/CarCanvas.app/CarCanvas   OK
+    testing: Payload/CarCanvas.app/Info.plist   OK
+    testing: Payload/CarCanvas.app/PkgInfo   OK
+No errors detected in compressed data of /Users/runner/work/carcanvas-build/carcanvas-build/src/artifacts/CarCanvas-v3.0.0-unsigned.ipa.
+
+-- first entry --
+Payload/
+
+-- forbidden entries --
+none
+
+-- localizations in bundle --
+en.lproj: InfoPlist.strings Localizable.strings 
+ja.lproj: InfoPlist.strings Localizable.strings 
+zh-Hans.lproj: InfoPlist.strings Localizable.strings 
+
+-- signing (expected: NOT signed) --
+/Users/runner/work/carcanvas-build/carcanvas-build/src/.build/DerivedData/Build/Products/Release-iphoneos/CarCanvas.app: code object is not signed at all
+unsigned (expected)
+
+-- Info.plist --
+CFBundleIdentifier = com.carcanvas.wq
+CFBundleShortVersionString = 3.0.0
+CFBundleVersion = 8
+CFBundleLocalizations = Array {
+    en
+    ja
+    zh-Hans
+}
+MinimumOSVersion = 26.0
+
+-- SHA-256 --
+2876d2d5d9ff35dfc213feb7d035e216b0dfe8460a3e7aa265ef50f6625c84b4  /Users/runner/work/carcanvas-build/carcanvas-build/src/artifacts/CarCanvas-v3.0.0-unsigned.ipa

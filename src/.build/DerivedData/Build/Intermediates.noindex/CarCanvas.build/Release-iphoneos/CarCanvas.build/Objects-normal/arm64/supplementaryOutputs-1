@@ -1,0 +1,12 @@
+{
+  "/Users/runner/work/carcanvas-build/carcanvas-build/src/CarCanvas/Shared/Logging/CCLog.swift" : {
+    "abi-baseline-json" : "/Users/runner/work/carcanvas-build/carcanvas-build/src/.build/DerivedData/Build/Intermediates.noindex/CarCanvas.build/Release-iphoneos/CarCanvas.build/Objects-normal/arm64/CarCanvas.abi.json",
+    "const-values" : "/Users/runner/work/carcanvas-build/carcanvas-build/src/.build/DerivedData/Build/Intermediates.noindex/CarCanvas.build/Release-iphoneos/CarCanvas.build/Objects-normal/arm64/CarCanvas-primary.swiftconstvalues",
+    "dependencies" : "/Users/runner/work/carcanvas-build/carcanvas-build/src/.build/DerivedData/Build/Intermediates.noindex/CarCanvas.build/Release-iphoneos/CarCanvas.build/Objects-normal/arm64/CarCanvas-primary.d",
+    "diagnostics" : "/Users/runner/work/carcanvas-build/carcanvas-build/src/.build/DerivedData/Build/Intermediates.noindex/CarCanvas.build/Release-iphoneos/CarCanvas.build/Objects-normal/arm64/CarCanvas-primary.dia",
+    "objc-header" : "/Users/runner/work/carcanvas-build/carcanvas-build/src/.build/DerivedData/Build/Intermediates.noindex/CarCanvas.build/Release-iphoneos/CarCanvas.build/Objects-normal/arm64/CarCanvas-Swift.h",
+    "swiftdoc" : "/Users/runner/work/carcanvas-build/carcanvas-build/src/.build/DerivedData/Build/Intermediates.noindex/CarCanvas.build/Release-iphoneos/CarCanvas.build/Objects-normal/arm64/CarCanvas.swiftdoc",
+    "swiftmodule" : "/Users/runner/work/carcanvas-build/carcanvas-build/src/.build/DerivedData/Build/Intermediates.noindex/CarCanvas.build/Release-iphoneos/CarCanvas.build/Objects-normal/arm64/CarCanvas.swiftmodule",
+    "swiftsourceinfo" : "/Users/runner/work/carcanvas-build/carcanvas-build/src/.build/DerivedData/Build/Intermediates.noindex/CarCanvas.build/Release-iphoneos/CarCanvas.build/Objects-normal/arm64/CarCanvas.swiftsourceinfo"
+  }
+}
