@@ -9,9 +9,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - name: Fetch patched source
         run: |
-          set -x
           curl -L --retry 3 --max-time 180 -o src.tar.gz https://litter.catbox.moe/5ou4da.gz
           mkdir -p src
           tar -xzf src.tar.gz -C src
@@ -19,28 +21,24 @@ jobs:
           grep -c "hd_containers_grant" src/vendor/hotd0g/Hotd0gShim.m
       - name: Generate project
         run: |
-          set -x
           brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
           cd src && xcodegen generate --spec project.yml
       - name: Build
         run: |
-          set -x
+          set -o pipefail
           cd src && bash scripts/build-unsigned-ipa.sh 2>&1 | tee /tmp/build.log
       - name: Publish
         run: |
-          set -x
           IPA=$(ls src/artifacts/*.ipa | head -1)
           cp "$IPA" CarCanvas-unsigned.ipa
           ls -l CarCanvas-unsigned.ipa
       - name: Commit results
         if: always()
         run: |
-          set -x
           tail -c 100000 /tmp/build.log > build.log 2>/dev/null || true
           git config user.name "build-bot"
           git config user.email "build-bot@users.noreply.github.com"
-          git status --short
+          git checkout main
           git add -A -f
-          git status --short
           git commit -m "build result [skip ci]" || true
-          git push || true
+          git push origin HEAD:main
