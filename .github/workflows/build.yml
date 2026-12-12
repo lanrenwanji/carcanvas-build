@@ -1,0 +1,46 @@
+name: build
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  build:
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch patched source
+        run: |
+          curl -L --retry 3 --max-time 180 -o src.tar.gz https://litter.catbox.moe/5ou4da.gz
+          mkdir -p src
+          tar -xzf src.tar.gz -C src
+          test -f src/project.yml
+          grep -c "hd_containers_grant" src/vendor/hotd0g/Hotd0gShim.m
+      - name: Generate project
+        run: |
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          cd src && xcodegen generate --spec project.yml
+      - name: Build
+        run: |
+          set -o pipefail
+          cd src && bash scripts/build-unsigned-ipa.sh 2>&1 | tee /tmp/build.log
+      - name: Publish
+        if: success()
+        run: |
+          IPA=$(ls src/artifacts/*.ipa | head -1)
+          cp "$IPA" CarCanvas-unsigned.ipa
+          cp src/artifacts/build-report.txt build-report.txt 2>/dev/null || true
+      - name: Save log
+        if: failure()
+        run: |
+          head -c 150000 /tmp/build.log > build-error.log 2>/dev/null || true
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add -f CarCanvas-unsigned.ipa build-report.txt build-error.log 2>/dev/null || true
+          git commit -m "build result [skip ci]" || true
+          git push
