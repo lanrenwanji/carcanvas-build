@@ -17,6 +17,7 @@ jobs:
           exec > >(tee -a /tmp/build.log) 2>&1
           set -x
           date
+          rm -rf src artifacts
           git clone --depth 1 --branch v3.0.0 https://github.com/LinkPass888/CarCanvas.git src
           python3 -c "import base64,sys;sys.stdout.buffer.write(base64.b64decode(open('fix.patch.b64','rb').read()))" > fix.patch
           wc -c fix.patch
@@ -47,10 +48,11 @@ jobs:
         run: |
           echo "job status: ${{ job.status }}" >> /tmp/build.log
           tail -c 200000 /tmp/build.log > build.log 2>/dev/null || true
-          cat build.log | tail -40
+          rm -rf src artifacts
           git config user.name "build-bot"
           git config user.email "build-bot@users.noreply.github.com"
           git checkout main
+          git rm -r --cached src >/dev/null 2>&1 || true
           git add -A -f
           git commit -m "build result [skip ci]" || true
           git push origin HEAD:main
