@@ -1,0 +1,391 @@
+diff --git a/CarCanvas/Features/Backend/ContainerResolver.swift b/CarCanvas/Features/Backend/ContainerResolver.swift
+index 8bad00d..b6f9815 100644
+--- a/CarCanvas/Features/Backend/ContainerResolver.swift
++++ b/CarCanvas/Features/Backend/ContainerResolver.swift
+@@ -95,6 +95,7 @@ final class ContainerResolver {
+         var postGrantIDs = 0
+         var grantAttempts = 0
+         var grantsSucceeded = 0
++        var processWideGrants = 0
+         var probeFailures = 0
+         var excludedPaths = 0
+         var timedOut = false
+@@ -118,7 +119,7 @@ final class ContainerResolver {
+         lookup = LookupDiagnostics()
+         lookup.deadline = ProcessInfo.processInfo.systemUptime + scanBudget
+         defer {
+-            CCLog.info("container discovery: probes=\(lookup.probes) preGrantIDs=\(lookup.preGrantIDs) postGrantIDs=\(lookup.postGrantIDs) grantAttempts=\(lookup.grantAttempts) grantsSucceeded=\(lookup.grantsSucceeded) probeFailures=\(lookup.probeFailures) excludedPaths=\(lookup.excludedPaths) knownNonTargets=\(lookup.knownNonTargets) timedOut=\(lookup.timedOut)")
++            CCLog.info("container discovery: probes=\(lookup.probes) preGrantIDs=\(lookup.preGrantIDs) postGrantIDs=\(lookup.postGrantIDs) grantAttempts=\(lookup.grantAttempts) grantsSucceeded=\(lookup.grantsSucceeded) processWideGrants=\(lookup.processWideGrants) probeFailures=\(lookup.probeFailures) excludedPaths=\(lookup.excludedPaths) knownNonTargets=\(lookup.knownNonTargets) timedOut=\(lookup.timedOut)")
+         }
+         var containerPath: String?
+         var route = "container enumeration"
+@@ -259,6 +260,7 @@ final class ContainerResolver {
+         let probe = WQAccess.shared.probeContainerIdentifier(candidate, mappedIdentifier: mappedIdentifier)
+         if probe.grantAttempted { lookup.grantAttempts += 1 }
+         if probe.grantSucceeded { lookup.grantsSucceeded += 1 }
++        if probe.usedProcessWideGrant { lookup.processWideGrants += 1 }
+         if let error = probe.error {
+             lookup.probeFailures += 1
+             if lookup.probeFailures <= 3 { CCLog.error("container identity probe: \(error)") }
+diff --git a/CarCanvas/Features/Backend/Hotd0gAccess.swift b/CarCanvas/Features/Backend/Hotd0gAccess.swift
+index 9acecf7..240654a 100644
+--- a/CarCanvas/Features/Backend/Hotd0gAccess.swift
++++ b/CarCanvas/Features/Backend/Hotd0gAccess.swift
+@@ -8,19 +8,33 @@ import Foundation
+ /// `Library` it grants the *parent directory* by inode rather than trying to
+ /// bookmark the file itself — a bookmark of that path is refused with EPERM.
+ ///
+-/// Only this one fixed preference file is ever read. Cache reads and writes
+-/// stay on `worse_query`, so losing this primitive costs the vehicle list and
+-/// never the editor.
++/// Only this one fixed preference file is ever read through the plist route.
++/// Cache reads and writes stay on `worse_query` whenever it works, so losing
++/// this primitive costs the vehicle list and never the editor.
++///
++/// The second route matters on iOS 27.3 RC: worse_query's App Group container
++/// query is refused there, and the only primitive left that reaches app
++/// containers is hotd0g's Photos traversal. `grantContainerTree()` asks for
++/// `/private/var/mobile/Containers/Data/Application` once per process, which
++/// covers the CarPlayWallpaper container and every candidate discovery probes.
+ enum Hotd0gAccess {
+     /// The single preference file, under the `/private` spelling hotd0g uses.
+     static let carPlayPreferencesPath = "/private/var/mobile/Library/Preferences/com.apple.carplay.plist"
+ 
++    /// Root of every app data container. One grant covers all children.
++    static let applicationContainersPath = "/private/var/mobile/Containers/Data/Application"
++
+     /// A preference plist is small; refuse anything larger than this outright.
+     private static let maximumBytes = 4 * 1024 * 1024
+ 
+     private static let lock = NSLock()
+     private static var cachedResult: Result<Data, CCError>?
+ 
++    /// Process-wide container grant state. `nil` means never attempted.
++    private static var containerGrant: Bool?
++    private static var containerGrantAttempt: Date?
++    private static let containerGrantRetryInterval: TimeInterval = 5
++
+     /// Non-capturing C callback: the shim takes a plain function pointer, not a
+     /// block, and calls it with a NUL-terminated message.
+     private static let logBridge: @convention(c) (UnsafeMutableRawPointer?, UnsafePointer<CChar>?) -> Void = { _, message in
+@@ -39,6 +53,40 @@ enum Hotd0gAccess {
+         return false
+     }
+ 
++    /// True once this process holds hotd0g's Application container extension.
++    static var hasContainerGrant: Bool {
++        lock.lock(); defer { lock.unlock() }
++        return containerGrant == true
++    }
++
++    /// Grants the whole Application container tree through hotd0g's Photos
++    /// traversal. The extension is process-wide and cannot be released, so a
++    /// success is cached for the lifetime of the app; a failure is retried
++    /// after a short cool-down instead of on every probe.
++    @discardableResult
++    static func grantContainerTree() -> Bool {
++        lock.lock(); defer { lock.unlock() }
++        _ = loggerInstalled
++        if containerGrant == true { return true }
++        if let attempted = containerGrantAttempt,
++           Date().timeIntervalSince(attempted) < containerGrantRetryInterval {
++            return false
++        }
++        containerGrantAttempt = Date()
++
++        let result = hd_grant_path(applicationContainersPath)
++        guard bool(result, "ok") else {
++            let stage = string(result, "stage") ?? "?"
++            let detail = string(result, "detail") ?? "no detail"
++            CCLog.error("hotd0g could not grant the container tree (stage \(stage)): \(detail)")
++            containerGrant = false
++            return false
++        }
++        CCLog.info("hotd0g container grant active: \(string(result, "path") ?? applicationContainersPath)")
++        containerGrant = true
++        return true
++    }
++
+     /// Reads the whole file, or throws. Results are cached for the process: the
+     /// first call may build an inode map, and no view refresh should pay twice.
+     static func carPlayPreferences() throws -> Data {
+diff --git a/CarCanvas/Features/Backend/WQAccess.swift b/CarCanvas/Features/Backend/WQAccess.swift
+index 6874a7e..5af302e 100644
+--- a/CarCanvas/Features/Backend/WQAccess.swift
++++ b/CarCanvas/Features/Backend/WQAccess.swift
+@@ -1,7 +1,9 @@
+ import Foundation
+ import Darwin
+ 
+-/// Narrow Objective-C bridge to the GPL-3.0 `worse_query` primitive.
++/// Narrow bridge to the two GPL-3.0 primitives that can reach another app's
++/// container: `worse_query` (App Group container query) and the vendored
++/// hotd0g Photos traversal.
+ ///
+ /// Final cache access requires a verified CarPlay container. Discovery may
+ /// briefly grant a trusted Application UUID candidate, but exposes only its
+@@ -39,9 +41,18 @@ final class WQAccess {
+         var identifier: String?
+         var grantAttempted = false
+         var grantSucceeded = false
++        var usedProcessWideGrant = false
+         var error: String?
+     }
+ 
++    /// How a container path became reachable. `token` is a worse_query
++    /// extension that has to be released; `processWide` is hotd0g's
++    /// permanent Application-tree extension, which cannot be released.
++    private enum ExtensionScope {
++        case token(Int64)
++        case processWide
++    }
++
+     /// Fails closed on unsupported OS versions before touching any
+     /// ContainerManager symbol.
+     func preflight() throws {
+@@ -89,15 +100,15 @@ final class WQAccess {
+                 return result
+             }
+ 
+-            let group = try requireAppGroup()
+             result.grantAttempted = true
+-            let handle = try acquire(path: candidate, group: group, directory: true)
++            let scope = try beginScope(path: candidate, directory: true)
+             Thread.current.threadDictionary[WQAccess.extensionScopeKey] = true
+             defer {
+-                worse_query_release(handle)
++                release(scope)
+                 Thread.current.threadDictionary.removeObject(forKey: WQAccess.extensionScopeKey)
+             }
+             result.grantSucceeded = true
++            if case .processWide = scope { result.usedProcessWideGrant = true }
+             guard let after = try containerIdentity(at: candidate),
+                   before == nil || before == after else {
+                 throw CCError.outsideWhitelist(candidate)
+@@ -218,13 +229,47 @@ final class WQAccess {
+         return "\(kind), opens without a token"
+     }
+ 
+-    private func consume(containerPath: String) throws -> Int64 {
+-        let group = try requireAppGroup()
+-        guard WQWhitelist.isAllowedContainer(containerPath,
+-                                             identifier: WQWhitelist.carPlayWallpaperBundleID) else {
+-            throw CCError.outsideWhitelist(containerPath)
++    private func release(_ scope: ExtensionScope) {
++        if case .token(let handle) = scope { worse_query_release(handle) }
++    }
++
++    /// Opens access to one container path.
++    ///
++    /// On iOS 27.2 and earlier worse_query is tried first, which keeps the
++    /// extension scoped to the single container. iOS 27.3 RC refuses that
++    /// query, and the only primitive that still reaches app containers is the
++    /// vendored hotd0g Photos traversal, which grants the whole Application
++    /// tree for the process lifetime. That is wider than before, so it is
++    /// entered only as a fallback, and every path that goes through it still
++    /// passes the whitelist and identifier checks in the caller.
++    private func beginScope(path: String, directory: Bool = false) throws -> ExtensionScope {
++        // A live process-wide grant makes another worse_query attempt pointless
++        // and would only swap the App Group's Caches directory again.
++        if Hotd0gAccess.hasContainerGrant { return .processWide }
++
++        if WQCompatibility.isWorseQueryLikelySupported {
++            do {
++                return .token(try worseQueryScope(path: path, directory: directory))
++            } catch {
++                CCLog.error("worse_query scope failed for \(path): \(error.localizedDescription)")
++            }
++            if Hotd0gAccess.grantContainerTree() { return .processWide }
++        } else {
++            CCLog.info("container scope: iOS \(WQCompatibility.versionString) is past worse_query's documented support, asking hotd0g first")
++            if Hotd0gAccess.grantContainerTree() { return .processWide }
++            do {
++                return .token(try worseQueryScope(path: path, directory: directory))
++            } catch {
++                CCLog.error("worse_query scope failed for \(path): \(error.localizedDescription)")
++            }
+         }
+-        return try acquire(path: containerPath, group: group, directory: true)
++
++        throw CCError.scopeUnavailable("no App Group for worse_query and no container grant from hotd0g")
++    }
++
++    private func worseQueryScope(path: String, directory: Bool) throws -> Int64 {
++        let group = try requireAppGroup()
++        return try acquire(path: path, group: group, directory: directory)
+     }
+ 
+     /// Final access is available only after an exact CarPlay identity probe.
+@@ -237,10 +282,10 @@ final class WQAccess {
+               let expected = verifiedContainers[candidate] else {
+             throw CCError.outsideWhitelist(containerPath)
+         }
+-        let handle = try consume(containerPath: candidate)
++        let scope = try beginScope(path: candidate, directory: true)
+         Thread.current.threadDictionary[WQAccess.extensionScopeKey] = true
+         defer {
+-            worse_query_release(handle)
++            release(scope)
+             Thread.current.threadDictionary.removeObject(forKey: WQAccess.extensionScopeKey)
+         }
+         guard try containerIdentity(at: candidate) == expected else {
+diff --git a/CarCanvas/Features/Compatibility/WQCompatibility.swift b/CarCanvas/Features/Compatibility/WQCompatibility.swift
+index 637c9f5..3c7da96 100644
+--- a/CarCanvas/Features/Compatibility/WQCompatibility.swift
++++ b/CarCanvas/Features/Compatibility/WQCompatibility.swift
+@@ -48,6 +48,17 @@ enum WQCompatibility {
+         isAtLeast(current, OperatingSystemVersion(majorVersion: 15, minorVersion: 0, patchVersion: 0))
+     }
+ 
++    /// Upstream worse_query documents iOS 26.0 – 26.7.2 and 27.2. iOS 27.3 RC
++    /// is past that: its App Group container query is refused, so the container
++    /// tree has to come from the hotd0g Photos traversal instead. This flag
++    /// only decides which primitive is tried first; both remain available.
++    static var isWorseQueryLikelySupported: Bool {
++        let v = current
++        if v.majorVersion < 27 { return true }
++        if v.majorVersion > 27 { return false }
++        return v.minorVersion <= 2
++    }
++
+     /// Called before any container access. The operation gate is independent
+     /// of the formal support range; other versions fail closed.
+     static func requireSupported() throws {
+diff --git a/CarCanvas/Shared/Models/WallpaperTarget.swift b/CarCanvas/Shared/Models/WallpaperTarget.swift
+index e5f6e7b..0db87ac 100644
+--- a/CarCanvas/Shared/Models/WallpaperTarget.swift
++++ b/CarCanvas/Shared/Models/WallpaperTarget.swift
+@@ -29,6 +29,7 @@ enum CCError: LocalizedError {
+     case cacheNotFound
+     case noCacheFiles
+     case accessFailed(Int64)
++    case scopeUnavailable(String)
+     case templateUnreadable(String)
+     case unrecognizedTemplate(Int)
+     case renderFailed
+@@ -47,6 +48,8 @@ enum CCError: LocalizedError {
+         case .cacheNotFound:        return L("WALLPAPER_CACHE_NOT_FOUND")
+         case .noCacheFiles:         return L("BROWSER_WALLPAPER_CACHE_EMPTY")
+         case .accessFailed(let c):  return "Container access failed (code \(c))."
++        case .scopeUnavailable(let d):
++            return "Container access failed: both worse_query and hotd0g were refused (\(d))."
+         case .templateUnreadable(let p): return "Cannot read cache template: \(p)"
+         case .unrecognizedTemplate(let n):
+             return "Unrecognised CPBitmap template (\(n) bytes). Public format data is conflicting; verify on this device."
+diff --git a/vendor/hotd0g/Hotd0gShim.h b/vendor/hotd0g/Hotd0gShim.h
+index aae919d..2434314 100644
+--- a/vendor/hotd0g/Hotd0gShim.h
++++ b/vendor/hotd0g/Hotd0gShim.h
+@@ -50,8 +50,11 @@ HD_SWIFT_NONISOLATED
+ NSDictionary<NSString *, id> *hd_connect(void);
+ 
+ /// Grants the process sandbox access to `path` and everything beneath it.
+-/// Paths under `/private/var/mobile/Library` use the LocalStorage
+-/// `fid=<inode>` route; other paths use a plain bookmark.
++/// The route follows the path: `/private/var/mobile/Library` uses the
++/// LocalStorage `fid=<inode>` namespace, `/private/var/mobile/Containers` and
++/// `/private/var/mobile/Media` use the Photos FileProvider traversal (the only
++/// route that reaches app containers on iOS 27.3 RC), and anything else uses a
++/// plain bookmark.
+ ///
+ /// Returns @{ @"ok": @YES/@NO, @"stage": NSString, @"detail": NSString,
+ ///            @"path": NSString (on success) }.
+diff --git a/vendor/hotd0g/Hotd0gShim.m b/vendor/hotd0g/Hotd0gShim.m
+index ca8cc8e..a05bb7c 100644
+--- a/vendor/hotd0g/Hotd0gShim.m
++++ b/vendor/hotd0g/Hotd0gShim.m
+@@ -45,6 +45,7 @@
+ #endif
+ 
+ extern int64_t sandbox_extension_consume(const char *token);
++extern int sandbox_extension_release(int64_t handle);
+ 
+ @class FPSandboxingURLWrapper;
+ 
+@@ -674,6 +675,12 @@ static int64_t ConsumeScope(NSData *scope) {
+     return sandbox_extension_consume((const char *)token.bytes);
+ }
+ 
++/// Drops an extension we consumed but decided not to keep.
++static void ReleaseScope(int64_t handle) {
++    if (handle < 0) return;
++    sandbox_extension_release(handle);
++}
++
+ static NSData *BookmarkFor(NSString *path, NSString **outError) {
+     NSError *error = nil;
+     NSData *bookmark = [[NSURL fileURLWithPath:path]
+@@ -690,6 +697,7 @@ static NSData *BookmarkFor(NSString *path, NSString **outError) {
+ #pragma mark - granting
+ 
+ static NSDictionary *hd_bookmark_grant(NSString *path);
++static NSDictionary *hd_fid_grant(NSString *path);
+ 
+ /// A carrier bookmark plus the two identifier components we must reuse: the
+ /// prefix (ignored by the daemon but structurally required) and a real domain.
+@@ -969,6 +977,52 @@ static NSDictionary *hd_bookmark_grant(NSString *path) {
+               @"handle": @(handle) };
+ }
+ 
++/// Photos' FileProvider resolves a bookmark relative to its own domain root,
++/// so `../../../../Data/Application` climbs out of the provider tree into the
++/// container tree. That is the route upstream hotd0g uses for
++/// `/private/var/mobile/Containers` and it still works on iOS 27.3 RC, where
++/// the App Group container query used by worse_query no longer does.
++static NSDictionary *hd_containers_grant(NSString *canonical) {
++    NSString *containersRoot = @"/private/var/mobile/Containers";
++    NSString *mediaRoot = @"/private/var/mobile/Media";
++    NSString *item = nil;
++
++    if ([canonical isEqualToString:mediaRoot] ||
++        [canonical hasPrefix:[mediaRoot stringByAppendingString:@"/"]]) {
++        // Media is one level closer to the provider root than Containers.
++        item = @"../../../../../Media";
++        if (canonical.length > mediaRoot.length) {
++            item = [item stringByAppendingString:[canonical substringFromIndex:mediaRoot.length]];
++        }
++    } else if ([canonical isEqualToString:containersRoot] ||
++               [canonical hasPrefix:[containersRoot stringByAppendingString:@"/"]]) {
++        NSString *suffix = canonical.length > containersRoot.length
++            ? [canonical substringFromIndex:containersRoot.length + 1]
++            : @"";
++        item = [@"../../../../" stringByAppendingString:suffix];
++    } else {
++        return @{ @"ok": @NO, @"stage": @"path",
++                  @"detail": @"not a Photos-traceable path" };
++    }
++
++    NSDictionary *result = ProbeProviderDomain(@"com.apple.mobileslideshow.PhotosFileProvider",
++                                               @"", item, 8);
++    if (![result[@"ok"] boolValue]) return result;
++
++    // A traversal that lands somewhere else must never be reported as a grant
++    // for the requested directory, or the caller would believe it holds a
++    // scope it does not have.
++    NSString *resolved = result[@"path"];
++    if (resolved.length && ![resolved isEqualToString:canonical]) {
++        L(@"containers grant landed on %@ instead of %@", resolved, canonical);
++        ReleaseScope([result[@"handle"] longLongValue]);
++        return @{ @"ok": @NO, @"stage": @"traversal",
++                  @"detail": [NSString stringWithFormat:@"resolved %@ instead of %@",
++                              resolved, canonical] };
++    }
++    return result;
++}
++
+ NSDictionary *hd_grant_path(NSString *path) {
+     if (!path.length) {
+         return @{ @"ok": @NO, @"stage": @"path", @"detail": @"empty path" };
+@@ -987,6 +1041,12 @@ NSDictionary *hd_grant_path(NSString *path) {
+         [canonical hasPrefix:@"/private/var/mobile/Library/"]) {
+         return hd_fid_grant(canonical);
+     }
++    if ([canonical isEqualToString:@"/private/var/mobile/Containers"] ||
++        [canonical hasPrefix:@"/private/var/mobile/Containers/"] ||
++        [canonical isEqualToString:@"/private/var/mobile/Media"] ||
++        [canonical hasPrefix:@"/private/var/mobile/Media/"]) {
++        return hd_containers_grant(canonical);
++    }
+     return hd_bookmark_grant(canonical);
+ }
+ 
