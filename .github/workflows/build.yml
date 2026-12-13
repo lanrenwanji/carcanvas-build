@@ -12,13 +12,17 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - name: Fetch patched source
+      - name: Fetch upstream and apply the 27.3 fix
         run: |
-          curl -L --retry 3 --max-time 180 -o src.tar.gz https://litter.catbox.moe/5ou4da.gz
-          mkdir -p src
-          tar -xzf src.tar.gz -C src
-          test -f src/project.yml
-          grep -c "hd_containers_grant" src/vendor/hotd0g/Hotd0gShim.m
+          git clone --depth 1 --branch v3.0.0 https://github.com/LinkPass888/CarCanvas.git src
+          python3 -c "import base64,sys;sys.stdout.buffer.write(base64.b64decode(open('fix.patch.b64','rb').read()))" > fix.patch
+          cd src
+          git apply -p1 ../fix.patch
+          grep -c "hd_containers_grant" vendor/hotd0g/Hotd0gShim.m
+          if grep -q 'hd_fid_grant(@"/private/var/mobile/Library")' vendor/hotd0g/Hotd0gShim.m; then
+            echo "ERROR: re-entrant carrier fallback is still in the source"; exit 1
+          fi
+          echo "source checks passed"
       - name: Generate project
         run: |
           brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
