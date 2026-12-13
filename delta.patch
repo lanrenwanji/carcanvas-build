@@ -1,0 +1,76 @@
+--- a/vendor/hotd0g/Hotd0gShim.m
++++ b/vendor/hotd0g/Hotd0gShim.m
+@@ -1010,11 +1010,16 @@
+     if (![result[@"ok"] boolValue]) return result;
+ 
+     // A traversal that lands somewhere else must never be reported as a grant
+     // for the requested directory, or the caller would believe it holds a
+-    // scope it does not have.
++    // scope it does not have. The provider echoes the requested item back
++    // verbatim, so it still carries the `../` segments: compare the resolved
++    // path after collapsing them, never the raw spelling.
+     NSString *resolved = result[@"path"];
+-    if (resolved.length && ![resolved isEqualToString:canonical]) {
++    NSString *normalizedResolved = resolved.length
++        ? NormalizedPrivatePath([resolved stringByStandardizingPath])
++        : nil;
++    if (normalizedResolved.length && ![normalizedResolved isEqualToString:canonical]) {
+         L(@"containers grant landed on %@ instead of %@", resolved, canonical);
+         ReleaseScope([result[@"handle"] longLongValue]);
+         return @{ @"ok": @NO, @"stage": @"traversal",
+                   @"detail": [NSString stringWithFormat:@"resolved %@ instead of %@",
+--- a/CarCanvas/Features/Backend/ContainerResolver.swift
++++ b/CarCanvas/Features/Backend/ContainerResolver.swift
+@@ -183,8 +183,31 @@
+                 }
+             }
+         }
+ 
++        // iOS 27.3 RC answers container_query and LaunchServices with nothing,
++        // so `candidates` is empty and the inode walk below is the only source
++        // of paths. That walk spends its whole budget on fsgetpath before it
++        // has looked at more than a fraction of the containers. Once the
++        // process holds hotd0g's container-tree grant the directory itself is
++        // readable, so enumerate it directly and skip the walk.
++        if containerPath == nil, ProcessInfo.processInfo.systemUptime < lookup.deadline {
++            _ = Hotd0gAccess.grantContainerTree()
++            if Hotd0gAccess.hasContainerGrant {
++                route = "direct container listing"
++                for path in Self.directContainerCandidates() {
++                    guard ProcessInfo.processInfo.systemUptime < lookup.deadline else {
++                        lookup.timedOut = true
++                        break
++                    }
++                    if let found = identifyCandidate(path) {
++                        containerPath = found
++                        break
++                    }
++                }
++            }
++        }
++
+         // A partial nonempty enumeration does not prove the target is absent.
+         if containerPath == nil, ProcessInfo.processInfo.systemUptime < lookup.deadline {
+             route = "inode scan"
+             containerPath = scanForContainer()
+@@ -273,8 +296,20 @@
+         CCLog.info("CarPlay container identity matched (afterGrant=\(probe.grantSucceeded)): \(candidate)")
+         return candidate
+     }
+ 
++    /// Containers read straight from the Application directory. Only used once
++    /// the process-wide grant is live, and only for the fixed root.
++    private static func directContainerCandidates() -> [String] {
++        let root = Hotd0gAccess.applicationContainersPath
++        guard let names = try? FileManager.default.contentsOfDirectory(atPath: root) else {
++            CCLog.error("direct container listing unreadable: \(root)")
++            return []
++        }
++        CCLog.info("direct container listing: \(names.count) entries")
++        return names.sorted().map { root + "/" + $0 }
++    }
++
+     /// The scan supplies paths, not identifiers. A candidate may need a
+     /// scoped grant before either xattr or metadata can identify it.
+     private func scanForContainer() -> String? {
+         var found: String?
