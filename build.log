@@ -1,0 +1,5 @@
++ date
+Sun Dec 13 02:43:01 UTC 2026
++ git clone --depth 1 --branch v3.0.0 https://github.com/LinkPass888/CarCanvas.git src
+fatal: destination path 'src' already exists and is not an empty directory.
+job status: failure
